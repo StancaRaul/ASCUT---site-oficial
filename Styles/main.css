@@ -1,0 +1,12 @@
+@import "./baza/reset.css";
+@import "./tokens/variabile.css";
+
+@import "./layout/header.css";
+@import "./layout/sectiuni.css";
+@import "./layout/footer.css";
+
+@import "./componente/anunturi.css";
+@import "./componente/butoane-badges.css";
+@import "./componente/carduri-grid.css";
+@import "./componente/contact.css";
+@import "./componente/slideshow.css";

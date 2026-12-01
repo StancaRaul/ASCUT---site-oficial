@@ -1,0 +1,14 @@
+:root {
+    --dark-bg: #2b0912;         /* Vișiniu foarte închis pentru header / hero / footer */
+    --dark-surface: #3d0d1a;    /* Fundal închis pentru benzi de evidențiere */
+    --primary: #6e132b;         /* Vișiniu principal */
+    --accent: #8b1538;          /* Culoare accent / butoane principale */
+    --accent-hover: #630d27;    /* Culoare hover */
+    --light-bg: #faf6f7;        /* Fundal deschis */
+    --bg-soft: #faf6f7;         /* Fallback pentru cardurile din povești */
+    --white: #ffffff;
+    --text-dark: #240910;
+    --text-main: #240910;
+    --text-muted: #5c434a;
+    --border: #eadce0;
+}
