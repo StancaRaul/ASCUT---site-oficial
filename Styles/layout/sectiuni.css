@@ -147,3 +147,13 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Titlu pagina pt studenti */
+
+.page-hero .container h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-top: 10px;
+}
