@@ -73,19 +73,61 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Formular Contact
+    // Formular Contact (Web3Forms)
 
-    const contactForm = document.getElementById('contactForm');
-    const formStatus = document.getElementById('formStatus');
-    if (contactForm && formStatus) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const nume = document.getElementById('nume').value.trim();
-            formStatus.textContent = `Mulțumim, ${nume}! Mesajul tău a fost trimis către ASCUT UTCN.`;
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const numeInput = document.getElementById('nume');
+        const nume = numeInput ? numeInput.value.trim() : '';
+
+        const formData = new FormData(contactForm);
+        const payload = Object.fromEntries(formData.entries());
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.dataset.originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Se trimite...';
+        }
+
+        formStatus.style.display = 'none';
+        formStatus.textContent = '';
+
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                formStatus.textContent = `Mulțumim${nume ? `, ${nume}` : ''}! Mesajul tău a fost trimis.`;
+                formStatus.style.display = 'block';
+                contactForm.reset();
+            } else {
+                formStatus.textContent = data.message || 'A apărut o eroare la trimiterea mesajului. Te rugăm să încerci din nou.';
+                formStatus.style.display = 'block';
+            }
+        } catch (error) {
+            formStatus.textContent = 'Nu s-a putut realiza conexiunea. Verifică internetul sau scrie-ne direct la contact@ascut.ro.';
             formStatus.style.display = 'block';
-            contactForm.reset();
-        });
-    }
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = submitBtn.dataset.originalText || 'Trimite Mesajul';
+            }
+        }
+    });
+}
 
     // Hero Slideshow
 
