@@ -118,7 +118,7 @@ if (contactForm && formStatus) {
                 formStatus.style.display = 'block';
             }
         } catch (error) {
-            formStatus.textContent = 'Nu s-a putut realiza conexiunea. Verifică internetul sau scrie-ne direct la contact@ascut.ro.';
+            formStatus.textContent = 'Nu s-a putut realiza conexiunea. Verifică internetul sau scrie-ne direct la ascut.org@gmail.com.';
             formStatus.style.display = 'block';
         } finally {
             if (submitBtn) {
