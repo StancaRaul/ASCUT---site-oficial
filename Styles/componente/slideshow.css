@@ -1,3 +1,5 @@
+/* Hero section - index.html*/
+
 .hero-section {
     background: linear-gradient(125deg, rgba(43, 9, 18, 0.92), rgba(110, 19, 43, 0.84)), url(' imagine fundal ') center center/cover no-repeat;
     color: var(--white);
@@ -31,10 +33,11 @@
 }
 
 .hero-desc {
-    font-size: 21px;
+    font-size: 16px;
+    line-height: 1.55;
     color: #d6dde7;
     margin-bottom: 30px;
-    max-width: 690px;
+    max-width: 640px;
 }
 
 .hero-cta {
@@ -61,6 +64,7 @@
     }
 
 /* Slideshow */
+
 .hero-slideshow {
     position: relative;
     overflow: hidden;
