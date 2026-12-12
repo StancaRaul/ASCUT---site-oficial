@@ -189,3 +189,51 @@ if (contactForm && formStatus) {
         startAutoplay();
     }
 });
+
+/* Traducere pagini script*/
+
+function setLanguage(lang) {
+    const value = `/ro/${lang}`;
+    document.cookie = `googtrans=${value}; path=/`;
+    document.cookie = `googtrans=${value}; path=/; domain=${window.location.hostname}`;
+    window.location.reload();
+}
+
+function getCurrentLang() {
+    const match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/);
+    if (!match) return 'ro';
+    const parts = match[1].split('/');
+    return parts[2] || 'ro';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const currentLang = getCurrentLang();
+    const buttons = document.querySelectorAll('#langSwitcher .lang-btn');
+
+    buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+        btn.addEventListener('click', () => {
+            setLanguage(btn.dataset.lang);
+        });
+    });
+});
+
+function googleTranslateElementInit() {
+    if (window.google && google.translate && google.translate.TranslateElement) {
+        new google.translate.TranslateElement(
+            {
+                pageLanguage: 'ro',
+                includedLanguages: 'ro,en,fr,de,hu',
+                autoDisplay: false
+            }
+        );
+    }
+}
+
+(function loadGoogleTranslate() {
+    if (document.getElementById('google-translate-script')) return;
+    const script = document.createElement('script');
+    script.id = 'google-translate-script';
+    script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    document.body.appendChild(script);
+})();
