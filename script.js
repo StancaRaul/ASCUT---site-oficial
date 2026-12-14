@@ -223,7 +223,7 @@ function googleTranslateElementInit() {
         new google.translate.TranslateElement(
             {
                 pageLanguage: 'ro',
-                includedLanguages: 'ro,en,fr,de,hu',
+                includedLanguages: 'ro,en,fr,de,it,hu',
                 autoDisplay: false
             }
         );
