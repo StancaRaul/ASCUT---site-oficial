@@ -17,9 +17,6 @@
                     <small>Facultatea de Construcții</small>
                 </span>
             </a>
-
-            <button class="nav-toggle" id="navToggle" aria-label="Meniu">☰</button>
-
             <nav class="main-nav" id="mainNav">
                 <ul>
                     <li><a href="index.html" class="active">Acasă</a></li>
@@ -43,66 +40,85 @@
                     <li><a href="Pagini Principale/contact.html" class="">Contact</a></li>
                 </ul>
             </nav>
-            
+
             <!-- Butoane tip steag / selectie limba -->
 
             <div class="lang-switcher" id="langSwitcher" aria-label="Schimbă limba">
-                <button type="button" class="lang-btn active" data-lang="ro" title="Română" aria-label="Română">
-                    <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
-                        <rect width="1" height="2" x="0" fill="#002B7F" />
-                        <rect width="1" height="2" x="1" fill="#FCD116" />
-                        <rect width="1" height="2" x="2" fill="#CE1126" />
-                    </svg>
+                <button type="button" class="lang-mobile-toggle" id="langMobileToggle" aria-expanded="false" aria-label="Selectează limba">
+                    <span class="lang-mobile-current" id="langMobileCurrent">
+                        <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                            <rect width="1" height="2" x="0" fill="#002B7F" />
+                            <rect width="1" height="2" x="1" fill="#FCD116" />
+                            <rect width="1" height="2" x="2" fill="#CE1126" />
+                        </svg>
+                        <span class="lang-label">Română</span>
+                    </span>
+                    <span class="lang-chevron" aria-hidden="true">▾</span>
                 </button>
 
-                <button type="button" class="lang-btn" data-lang="en" title="English" aria-label="English">
-                    <svg class="flag-icon" viewBox="0 0 60 30" aria-hidden="true">
-                        <clipPath id="uk-clip">
-                            <rect width="60" height="30" rx="2" />
-                        </clipPath>
-                        <g clip-path="url(#uk-clip)">
-                            <rect width="60" height="30" fill="#012169" />
-                            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6" />
-                            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.5" />
-                            <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10" />
-                            <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6" />
-                        </g>
-                    </svg>
-                </button>
+                <div class="lang-dropdown-list" id="langDropdownList">
+                    <button type="button" class="lang-btn active" data-lang="ro" data-label="Română" title="Română" aria-label="Română">
+                        <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                            <rect width="1" height="2" x="0" fill="#002B7F" />
+                            <rect width="1" height="2" x="1" fill="#FCD116" />
+                            <rect width="1" height="2" x="2" fill="#CE1126" />
+                        </svg>
+                        <span class="lang-label">Română</span>
+                    </button>
 
-                <button type="button" class="lang-btn" data-lang="fr" title="Français" aria-label="Français">
-                    <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
-                        <rect width="1" height="2" x="0" fill="#0055A4" />
-                        <rect width="1" height="2" x="1" fill="#FFFFFF" />
-                        <rect width="1" height="2" x="2" fill="#EF4135" />
-                    </svg>
-                </button>
+                    <button type="button" class="lang-btn" data-lang="en" data-label="English" title="English" aria-label="English">
+                        <svg class="flag-icon" viewBox="0 0 60 30" aria-hidden="true">
+                            <clipPath id="uk-clip">
+                                <rect width="60" height="30" rx="2" />
+                            </clipPath>
+                            <g clip-path="url(#uk-clip)">
+                                <rect width="60" height="30" fill="#012169" />
+                                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6" />
+                                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.5" />
+                                <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10" />
+                                <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6" />
+                            </g>
+                        </svg>
+                        <span class="lang-label">English</span>
+                    </button>
 
-                <button type="button" class="lang-btn" data-lang="de" title="Deutsch" aria-label="Deutsch">
-                    <svg class="flag-icon" viewBox="0 0 5 3" aria-hidden="true">
-                        <rect width="5" height="1" y="0" fill="#000000" />
-                        <rect width="5" height="1" y="1" fill="#DD0000" />
-                        <rect width="5" height="1" y="2" fill="#FFCE00" />
-                    </svg>
-                </button>
+                    <button type="button" class="lang-btn" data-lang="fr" data-label="Français" title="Français" aria-label="Français">
+                        <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                            <rect width="1" height="2" x="0" fill="#0055A4" />
+                            <rect width="1" height="2" x="1" fill="#FFFFFF" />
+                            <rect width="1" height="2" x="2" fill="#EF4135" />
+                        </svg>
+                        <span class="lang-label">Français</span>
+                    </button>
 
-                <button type="button" class="lang-btn" data-lang="it" title="Italian" aria-label="Italiano">
-                    <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
-                        <rect width="1" height="2" x="0" fill="#008C45" />
-                        <rect width="1" height="2" x="1" fill="#F4F9FF" />
-                        <rect width="1" height="2" x="2" fill="#CD212A" />
-                    </svg>
-                </button>
-                
-                <button type="button" class="lang-btn" data-lang="hu" title="Hungarian" aria-label="Magyar">
-                    <svg class="flag-icon" viewBox="0 0 5 3" aria-hidden="true">
-                        <rect width="5" height="1" y="0" fill="#CD2A3E" />
-                        <rect width="5" height="1" y="1" fill="#FFFFFF" />
-                        <rect width="5" height="1" y="2" fill="#436F4D" />
-                    </svg>
-                </button>
+                    <button type="button" class="lang-btn" data-lang="de" data-label="Deutsch" title="Deutsch" aria-label="Deutsch">
+                        <svg class="flag-icon" viewBox="0 0 5 3" aria-hidden="true">
+                            <rect width="5" height="1" y="0" fill="#000000" />
+                            <rect width="5" height="1" y="1" fill="#DD0000" />
+                            <rect width="5" height="1" y="2" fill="#FFCE00" />
+                        </svg>
+                        <span class="lang-label">Deutsch</span>
+                    </button>
+
+                    <button type="button" class="lang-btn" data-lang="it" title="Italian" aria-label="Italiano">
+                        <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
+                            <rect width="1" height="2" x="0" fill="#008C45" />
+                            <rect width="1" height="2" x="1" fill="#F4F9FF" />
+                            <rect width="1" height="2" x="2" fill="#CD212A" />
+                        </svg>
+                    </button>
+
+                    <button type="button" class="lang-btn" data-lang="hu" data-label="Magyar" title="Magyar" aria-label="Magyar">
+                        <svg class="flag-icon" viewBox="0 0 6 3" aria-hidden="true">
+                            <rect width="6" height="1" y="0" fill="#CD2A3E" />
+                            <rect width="6" height="1" y="1" fill="#FFFFFF" />
+                            <rect width="6" height="1" y="2" fill="#436F4D" />
+                        </svg>
+                        <span class="lang-label">Magyar</span>
+                    </button>
+                </div>
             </div>
-            
+
         </div>
     </header>
 
