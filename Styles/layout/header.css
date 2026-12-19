@@ -84,7 +84,7 @@
             border-bottom: 2px solid var(--accent);
         }
 
-/* Dropdown */
+    /* Dropdown */
 
     .main-nav ul li.has-dropdown {
         position: relative;
@@ -254,22 +254,42 @@ body {
 }
 
 @media (max-width: 768px) {
-    .header-wrap #langSwitcher {
-        order: 2;
-        margin-left: auto;
-        margin-right: 8px;
-        padding: 0;
-        background: transparent;
-        border: none;
+    .header-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        row-gap: 10px;
+        padding: 10px 16px;
     }
 
-    .header-wrap .nav-toggle {
-        order: 3;
-    }
+        .header-wrap .brand-logo {
+            order: 1;
+        }
 
-    .header-wrap .main-nav {
-        order: 4;
-    }
+        .header-wrap .nav-toggle {
+            order: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+        }
+
+        .header-wrap #langSwitcher {
+            order: 3;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border: none;
+        }
+
+        .header-wrap .main-nav {
+            order: 4;
+            width: 100%;
+        }
 
     .lang-mobile-toggle {
         display: inline-flex;
